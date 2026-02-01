@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffe6f0;
+      text-align: center;
+      padding-top: 100px;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #d63384;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 12px 30px;
+      margin: 20px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #adb5bd;
+      color: white;
+    }
+
+    #message {
+      margin-top: 40px;
+      font-size: 28px;
+      display: none;
+    }
+
+    /* Error shake animation */
+    .shake {
+      animation: shake 0.4s;
+      color: red;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Celebration animation */
+    .celebrate {
+      animation: pop 0.6s ease-in-out;
+      color: #ff006e;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); }
+      80% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Will you be my Valentine? 💖</h1>
+
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+
+  <div id="message"></div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+
+    yesBtn.onclick = () => {
+      message.style.display = "block";
+      message.className = "celebrate";
+      message.innerHTML = "🎉 Yay! Happy Valentine’s Day! 💕🎊";
+    };
+
+    noBtn.onclick = () => {
+      message.style.display = "block";
+      message.className = "shake";
+      message.innerHTML = "❌ Error: Wrong choice 😜";
+    };
+  </script>
+
+</body>
+</html>
